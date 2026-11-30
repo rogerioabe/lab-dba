@@ -4,3 +4,4 @@
 *.retry
 .ansible/
 __pycache__/
+ai/05-rag-hybrid/docs/
