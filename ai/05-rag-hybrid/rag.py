@@ -23,7 +23,7 @@ SYSTEM = (
 
 
 def ask(question, use_context=True):
-    """Returns (answer, sources). With use_context=False the model answers alone (no RAG)."""
+    """Returns (answer, sources, context). With use_context=False the model answers alone (no RAG)."""
     sources, context = [], ""
     # --- R: retrieve the best chunks (hybrid search) ---
     if use_context:
@@ -54,13 +54,17 @@ def ask(question, use_context=True):
         timeout=300,
     )
     response.raise_for_status()
-    return response.json()["message"]["content"], sources
+    return response.json()["message"]["content"], sources, context
 
 
 if __name__ == "__main__":
     question = sys.argv[1]
     no_rag = "--no-rag" in sys.argv
-    answer, sources = ask(question, use_context=not no_rag)
+    answer, sources, context = ask(question, use_context=not no_rag)
+    if "--show-context" in sys.argv:
+        print("----- context sent to the model -----")
+        print(context)
+        print("-------------------------------------")
     print(answer)
     if sources:
         print("\nSources:")
