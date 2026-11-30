@@ -1,0 +1,29 @@
+---
+- name: AI read replica (PostgreSQL 18 binaries only; the data comes from pg_basebackup)
+  hosts: ai_replicas
+  roles:
+    - pgdg_repo
+  tasks:
+    - name: Same PostgreSQL packages and extensions as the primary
+      ansible.builtin.dnf:
+        name:
+          - postgresql18-server
+          - postgresql18-contrib
+          - pgvector_18
+          - pgaudit_18
+          - pgauditlogtofile_18
+          - policycoreutils-python-utils   # semanage, for the SELinux label of the audit folder
+        state: present
+
+    - name: OS group that may read the audit trail (lesson 15)
+      ansible.builtin.group:
+        name: dbaudit
+        state: present
+
+    - name: Audit trail folder, readable by dbaudit only (lesson 15)
+      ansible.builtin.file:
+        path: /var/log/pgaudit
+        state: directory
+        owner: postgres
+        group: dbaudit
+        mode: "2750"
