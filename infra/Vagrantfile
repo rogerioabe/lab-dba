@@ -1,6 +1,6 @@
-# Laboratório DBA: PostgreSQL, MySQL e Ansible
-# 3 nós de banco (db1-db3) + 1 nó de controle Ansible (ctl)
-# Uso: na pasta deste arquivo, rode "vagrant up"
+# 3 nós de banco (db1-db3) + 1 nó de controle Ansible (ctl) + 1 VM de IA (ai)
+# Uso: na pasta deste arquivo, rode "vagrant up ctl db1 db2 db3" (cluster) ou "vagrant up ai" (laboratório de IA)
+# A VM ai roda sozinha: desligue o cluster antes de subi-la
 
 BOX = "bento/rockylinux-9"
 
@@ -9,6 +9,9 @@ NODES = [
   { name: "db2", ip: "192.168.56.12", mem: 2048, cpus: 2 },
   { name: "db3", ip: "192.168.56.13", mem: 2048, cpus: 2 },
   { name: "ctl", ip: "192.168.56.10", mem: 1536, cpus: 1 },
+  { name: "ai",  ip: "192.168.56.20", mem: 6144, cpus: 2 },  # PostgreSQL 18 + pgvector + Ollama,
+  { name: "ai2", ip: "192.168.56.21", mem: 1536, cpus: 2 },  # PostgreSQL 18 + pgvector + Ollama,
+  { name: "db01", ip: "192.168.56.20", mem: 2048, cpus: 2 }
 ]
 
 # /etc/hosts igual em todas as VMs, para se acharem pelo nome
@@ -44,7 +47,7 @@ Vagrant.configure("2") do |config|
       SHELL
 
       # Só no nó de controle: Ansible e Git
-      if node[:name] == "ctl"
+      if ["ctl", "ai"].include?(node[:name])
         vm.vm.provision "shell", inline: <<-SHELL
           dnf -y install epel-release
           dnf -y install ansible-core git
@@ -53,3 +56,4 @@ Vagrant.configure("2") do |config|
     end
   end
 end
+
