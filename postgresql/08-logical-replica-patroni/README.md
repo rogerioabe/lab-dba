@@ -1,14 +1,11 @@
-==========================================================
-WEEK 8: LOGICAL REPLICATION, PATRONI AND HIGH AVAILABILITY
-==========================================================
+# LOGICAL REPLICATION, PATRONI AND HIGH AVAILABILITY
 
 Structure: Part I, reference theory | Part II, hands-on lab | Part III, review summary.
 
 [!] Before you start: the Patroni lab rebuilds the cluster from scratch on all three nodes. If you
 want to keep the lab, vendas and bench databases, take a pg_dumpall on db1 first (Part II, step 0).
 
-PART I: REFERENCE THEORY
-========================
+# PART I: REFERENCE THEORY
 
 1. Logical replication
 ----------------------
