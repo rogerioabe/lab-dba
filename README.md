@@ -54,6 +54,8 @@ flowchart LR
 | db3 | 192.168.56.13 | PostgreSQL 18 + Patroni + etcd                         |
 | ctl | 192.168.56.10 | Ansible control node, HAProxy, psql client             |
 | ai  | 192.168.56.20 | Standalone AI lab: PostgreSQL 18, pgvector, Ollama (runs with the cluster off) |
+| ai2 | 192.168.56.21 | Read replica of ai (PostgreSQL 18 streaming replication) |
+| ai2 | 192.168.56.21 | Read replica of ai (PostgreSQL 18 streaming replication) |
 
 ## Skills shown
 
@@ -85,10 +87,14 @@ flowchart LR
 | [`ai/01-embeddings`](ai/01-embeddings/) | Embeddings with a local model (Ollama) and semantic search in plain SQL |
 | [`ai/02-pgvector`](ai/02-pgvector/) | pgvector: vector types, distance operators, migration from float8[], exact search |
 | [`ai/03-vector-indexes`](ai/03-vector-indexes/) | HNSW vs IVFFlat on 100k vectors: recall, latency, filters, halfvec |
+| [`ai/05-rag-hybrid`](ai/05-rag-hybrid/) | RAG: chunking, hybrid search (pgvector + full-text, RRF) and a local LLM that cites its sources |
+| [`ai/06-vector-ops`](ai/06-vector-ops/) | Read replica on ai2, vector sizing, embedding bloat, RLS for the RAG agent + isolation test |
 | [`ai/04-embedding-pipeline`](ai/04-embedding-pipeline)| trigger + queue + worker (SKIP LOCKED) keeping embeddings in sync |
+| [`ai/05-rag-hybrid`](ai/05-rag-hybrid/) | RAG: chunking, hybrid search (pgvector + full-text, RRF) and a local LLM that cites its sources |
+| [`ai/06-vector-ops`](ai/06-vector-ops/) | Read replica on ai2, vector sizing, embedding bloat, RLS for the RAG agent + isolation test |
 | [`ansible/`](ansible/) | The whole cluster as code: see its [README](ansible/README.md) |
-| [`ansible/roles/`](ansible/roles/) | `pgdg_repo`, `common`, `etcd`, `patroni_cluster`, `haproxy`, `pg_client` |
-| [`ansible/playbooks/`](ansible/playbooks/) | `site.yml` (build and validate), `db_objects.yml` (databases, users, privileges), `rolling_patch.yml` (rolling patch with switchover), `rotate_passwords.yml` (password rotation, Patroni reload only) |
+| [`ansible/roles/`](ansible/roles/) | `pgdg_repo`, `common`, `etcd`, `patroni_cluster`, `haproxy`, `pg_client`, `ai_node`, `ollama` |
+| [`ansible/playbooks/`](ansible/playbooks/) | `site.yml` (build and validate), `db_objects.yml` (databases, users, privileges), `rolling_patch.yml` (rolling patch with switchover), `rotate_passwords.yml` (password rotation, Patroni reload only), `ai.yml` (AI node), `ai_replica.yml` (AI read replica) |
 | [`ansible/inventory/`](ansible/inventory/) | Hosts, groups, `vars.yml` and the encrypted `vault.yml` |
 
 ## How to reproduce

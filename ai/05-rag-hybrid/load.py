@@ -16,6 +16,14 @@ import psycopg
 BASE_URL = "https://www.postgresql.org/docs/18/"
 CHUNK_SIZE = 800                       # characters, roughly 150-200 words
 
+TENANT_OF_PAGE = {                     # lesson 42: every chunk belongs to a customer
+    "routine-vacuuming.html": "acme",
+    "runtime-config-vacuum.html": "acme",
+    "continuous-archiving.html": "acme",
+    "warm-standby.html": "globex",
+    "ddl-rowsecurity.html": "globex",
+    "auth-pg-hba-conf.html": "globex",
+}
 
 class DocParser(HTMLParser):
     """Collects (section title, paragraph text) pairs from one documentation page."""
@@ -102,8 +110,8 @@ def main():
             conn.execute("DELETE FROM kb.documents WHERE source = %s", [url])
             for n, (section, text) in enumerate(chunks, start=1):
                 conn.execute(
-                    "INSERT INTO kb.documents (title, content, source) VALUES (%s, %s, %s)",
-                    [f"{section} (part {n})", f"{section}\n{text}", url],
+                    "INSERT INTO kb.documents (title, content, source, tenant) VALUES (%s, %s, %s, %s)",
+                    [f"{section} (part {n})", f"{section}\n{text}", url, TENANT_OF_PAGE[path.name]],
                 )
     if not dry_run:
         print("done: the worker will embed the new chunks")
