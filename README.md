@@ -55,7 +55,7 @@ flowchart LR
 | ctl | 192.168.56.10 | Ansible control node, HAProxy, psql client             |
 | ai  | 192.168.56.20 | Standalone AI lab: PostgreSQL 18, pgvector, Ollama (runs with the cluster off) |
 | ai2 | 192.168.56.21 | Read replica of ai (PostgreSQL 18 streaming replication) |
-| ai2 | 192.168.56.21 | Read replica of ai (PostgreSQL 18 streaming replication) |
+
 
 ## Skills shown
 
