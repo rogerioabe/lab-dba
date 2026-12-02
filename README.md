@@ -90,6 +90,7 @@ flowchart LR
 | [`ai/05-rag-hybrid`](ai/05-rag-hybrid/) | RAG: chunking, hybrid search (pgvector + full-text, RRF) and a local LLM that cites its sources |
 | [`ai/06-vector-ops`](ai/06-vector-ops/) | Read replica on ai2, vector sizing, embedding bloat, RLS for the RAG agent + isolation test |
 | [`ai/07-phase-review`](ai/07-phase-review/) | One-command health check of the whole Secure RAG stack |
+| [`ai/07-phase-review`](ai/07-phase-review/) | One-command health check of the whole Secure RAG stack |
 | [`ai/04-embedding-pipeline`](ai/04-embedding-pipeline)| trigger + queue + worker (SKIP LOCKED) keeping embeddings in sync |
 | [`ai/05-rag-hybrid`](ai/05-rag-hybrid/) | RAG: chunking, hybrid search (pgvector + full-text, RRF) and a local LLM that cites its sources |
 | [`ai/06-vector-ops`](ai/06-vector-ops/) | Read replica on ai2, vector sizing, embedding bloat, RLS for the RAG agent + isolation test |
