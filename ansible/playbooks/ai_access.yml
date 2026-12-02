@@ -1,0 +1,40 @@
+---
+- name: AI access layer (firewall + pg_hba.conf), identical on the primary and the replica
+  hosts: ai_nodes:ai_replicas
+  become: true
+
+  handlers:
+    - name: Reload PostgreSQL
+      ansible.builtin.systemd_service:
+        name: postgresql-18
+        state: reloaded
+
+  tasks:
+    - name: Read the state of the system services
+      ansible.builtin.service_facts:
+
+    - name: Open the PostgreSQL port, when firewalld is running
+      ansible.posix.firewalld:
+        service: postgresql
+        permanent: true
+        immediate: true
+        state: enabled
+      when: ansible_facts.services['firewalld.service'].state | default('') == 'running'
+
+    - name: Same pg_hba.conf on every node (the only copy that matters is in Git)
+      ansible.builtin.copy:
+        src: pg_hba.conf
+        dest: /var/lib/pgsql/18/data/pg_hba.conf
+        owner: postgres
+        group: postgres
+        mode: "0600"
+      notify: Reload PostgreSQL
+
+    - name: The file on disk has no errors (checked before the reload)
+      ansible.builtin.command: >-
+        runuser -u postgres -- psql -X -At
+        -c "SELECT count(*) FROM pg_hba_file_rules WHERE error IS NOT NULL"
+      register: hba_errors
+      changed_when: false
+      check_mode: false
+      failed_when: hba_errors.stdout != '0'
