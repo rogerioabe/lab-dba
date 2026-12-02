@@ -89,12 +89,14 @@ flowchart LR
 | [`ai/03-vector-indexes`](ai/03-vector-indexes/) | HNSW vs IVFFlat on 100k vectors: recall, latency, filters, halfvec |
 | [`ai/05-rag-hybrid`](ai/05-rag-hybrid/) | RAG: chunking, hybrid search (pgvector + full-text, RRF) and a local LLM that cites its sources |
 | [`ai/06-vector-ops`](ai/06-vector-ops/) | Read replica on ai2, vector sizing, embedding bloat, RLS for the RAG agent + isolation test |
+| [`ai/07-phase-review`](ai/07-phase-review/) | One-command health check of the whole Secure RAG stack |
 | [`ai/04-embedding-pipeline`](ai/04-embedding-pipeline)| trigger + queue + worker (SKIP LOCKED) keeping embeddings in sync |
 | [`ai/05-rag-hybrid`](ai/05-rag-hybrid/) | RAG: chunking, hybrid search (pgvector + full-text, RRF) and a local LLM that cites its sources |
 | [`ai/06-vector-ops`](ai/06-vector-ops/) | Read replica on ai2, vector sizing, embedding bloat, RLS for the RAG agent + isolation test |
+| [`ai/07-phase-review`](ai/07-phase-review/) | One-command health check of the whole Secure RAG stack |
 | [`ansible/`](ansible/) | The whole cluster as code: see its [README](ansible/README.md) |
 | [`ansible/roles/`](ansible/roles/) | `pgdg_repo`, `common`, `etcd`, `patroni_cluster`, `haproxy`, `pg_client`, `ai_node`, `ollama` |
-| [`ansible/playbooks/`](ansible/playbooks/) | `site.yml` (build and validate), `db_objects.yml` (databases, users, privileges), `rolling_patch.yml` (rolling patch with switchover), `rotate_passwords.yml` (password rotation, Patroni reload only), `ai.yml` (AI node), `ai_replica.yml` (AI read replica) |
+| [`ansible/playbooks/`](ansible/playbooks/) | `site.yml` (build and validate), `db_objects.yml` (databases, users, privileges), `rolling_patch.yml` (rolling patch with switchover), `rotate_passwords.yml` (password rotation, Patroni reload only), `ai.yml` (AI node), `ai_replica.yml` (AI read replica), `ai_access.yml` (firewall + pg_hba.conf for ai and ai2) |
 | [`ansible/inventory/`](ansible/inventory/) | Hosts, groups, `vars.yml` and the encrypted `vault.yml` |
 
 ## How to reproduce
