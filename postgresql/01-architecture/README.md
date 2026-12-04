@@ -79,12 +79,12 @@ lab=> \conninfo
 
 
 -- connections methods in pg_hba.conf 
-Método			Verifica
-trust			nada (perigoso)
-peer			usuário do Linux = role (só conexão local)
-scram-sha-256	senha com hash forte (padrão atual)
-md5				senha (legado, sendo descontinuado)
-reject			bloqueia
+Method			Check
+trust			nothing (dangeous)
+peer			Linux Local User = role (only local connections)
+scram-sha-256	        Password (Current Standard)
+md5                     Passworx (legacy)
+reject			deny
 
 
 
