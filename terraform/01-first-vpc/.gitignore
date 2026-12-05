@@ -1,0 +1,8 @@
+# providers downloaded by terraform init
+.terraform/
+# state: real resource IDs and, in other projects, secrets in plain text
+*.tfstate
+*.tfstate.*
+# saved plans can hold secrets too
+*.tfplan
+crash.log
