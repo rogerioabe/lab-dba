@@ -92,7 +92,7 @@ flowchart LR
 | [`ai/06-vector-ops`](ai/06-vector-ops/) | Read replica on ai2, vector sizing, embedding bloat, RLS for the RAG agent + isolation test |
 | [`ai/07-phase-review`](ai/07-phase-review/) | One-command health check of the whole Secure RAG stack |
 | [`terraform/01-first-vpc`](terraform/01-first-vpc/) | First VPC with Terraform: workflow, plan symbols, drift, no access keys |
-| [`terraform/02-db-foundation`] | Lesson 21: database foundation on AWS (private subnets in two AZs, security groups, KMS key, Secrets Manager with a write-only password, least-privilege IAM role) |
+| [`terraform/02-db-foundation`](terraform/02-db-foundation) | Lesson 21: database foundation on AWS (private subnets in two AZs, security groups, KMS key, Secrets Manager with a write-only password, least-privilege IAM role) |
 | [`ansible/`](ansible/) | The whole cluster as code: see its [README](ansible/README.md) |
 | [`ansible/roles/`](ansible/roles/) | `pgdg_repo`, `common`, `etcd`, `patroni_cluster`, `haproxy`, `pg_client`, `ai_node`, `ollama` |
 | [`ansible/playbooks/`](ansible/playbooks/) | `site.yml` (build and validate), `db_objects.yml` (databases, users, privileges), `rolling_patch.yml` (rolling patch with switchover), `rotate_passwords.yml` (password rotation, Patroni reload only), `ai.yml` (AI node), `ai_replica.yml` (AI read replica), `ai_access.yml` (firewall + pg_hba.conf for ai and ai2) |
