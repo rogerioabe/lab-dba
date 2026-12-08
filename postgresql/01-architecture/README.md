@@ -80,10 +80,10 @@ lab=> \conninfo
 
 -- connections methods in pg_hba.conf 
 Method			Check
-trust			nothing (dangeous)
+trust			nothing (dangerous)
 peer			Linux Local User = role (only local connections)
 scram-sha-256	        Password (Current Standard)
-md5                     Passworx (legacy)
+md5                     Password (legacy)
 reject			deny
 
 
