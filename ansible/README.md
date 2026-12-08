@@ -171,7 +171,7 @@ dependencies:
 **ansible-lint.** Checks the project against Ansible best practices: YAML formatting,
 task names, FQCN module names, `changed_when` on commands, `become` next to `become_user`.
 It runs from a Python 3.11 virtualenv on ctl, so the system Ansible is not touched.
-`.ansible-lint` excludes `legacy/` and `notes/` and skips two rules, each with its reason.
+`.ansible-lint` skips two rules, each with its reason.
 
 **etcd template.** `ETCD_INITIAL_CLUSTER` is generated from the inventory
 (`groups['etcd']` + `hostvars[h]['ansible_host']` + `loop.last` for the comma).
