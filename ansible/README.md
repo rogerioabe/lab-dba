@@ -49,8 +49,7 @@ ansible/
 │   ├── pg_client/                # psql client, on the db nodes and on ctl (depends on pgdg_repo)
 │   ├── ai_node/                  # PostgreSQL 18, pgvector, initdb, superuser, AI databases, venv (depends on pgdg_repo)
 │   └── ollama/                   # Ollama install, service, models (pull only if missing)
-├── notes/                        # lesson notes and questions (lab-notes.md, PERGUNTAS.md, ...)
-└── legacy/                       # week 1 files (inventario.ini, pg-binarios.yml)
+└── notes/                        # lesson notes and questions (lab-notes.md, PERGUNTAS.md, ...)
 ```
 
 ## How a run works
