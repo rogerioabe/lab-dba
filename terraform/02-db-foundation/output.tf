@@ -25,3 +25,15 @@ output "db_secret_arn" {
 output "app_role_arn" {
   value = aws_iam_role.app.arn
 }
+
+output "admin_instance_id" {
+  value = aws_instance.admin.id
+}
+
+output "db_endpoint" {
+  value = aws_db_instance.pg.address
+}
+
+output "db_master_secret_arn" {
+  value = aws_db_instance.pg.master_user_secret[0].secret_arn
+}

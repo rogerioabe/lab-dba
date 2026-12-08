@@ -31,3 +31,30 @@ resource "aws_vpc_security_group_egress_rule" "app_to_db" {
   to_port                      = 5432
   description                  = "App to PostgreSQL"
 }
+
+# VPC interface endpoints (SSM): reachable only from the app tier
+resource "aws_security_group" "endpoints" {
+  name        = "lab-endpoints"
+  description = "VPC interface endpoints"
+  vpc_id      = aws_vpc.db.id
+
+  tags = { Name = "lab-endpoints" }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "endpoints_from_app" {
+  security_group_id            = aws_security_group.endpoints.id
+  referenced_security_group_id = aws_security_group.app.id
+  ip_protocol                  = "tcp"
+  from_port                    = 443
+  to_port                      = 443
+  description                  = "HTTPS from the app tier"
+}
+
+resource "aws_vpc_security_group_egress_rule" "app_to_endpoints" {
+  security_group_id            = aws_security_group.app.id
+  referenced_security_group_id = aws_security_group.endpoints.id
+  ip_protocol                  = "tcp"
+  from_port                    = 443
+  to_port                      = 443
+  description                  = "App to the VPC endpoints"
+}

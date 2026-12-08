@@ -11,6 +11,9 @@ the application credentials in Secrets Manager and a least-privilege IAM role.
 | `kms.tf` | customer managed key with rotation, alias `alias/lab-db` |
 | `secrets.tf` | ephemeral password, secret `lab/aidb/app` written with a write-only argument |
 | `iam.tf` | `lab-app-role`: EC2 trust, `GetSecretValue` on one secret, `kms:Decrypt` via Secrets Manager only |
+| `access.tf` | admin host without public IP, SSM interface endpoints, instance profile |
+| `rds.tf` | parameter group (`rds.force_ssl`), RDS PostgreSQL 18: private, encrypted with our key, managed master password, IAM auth |
+| `restore.tf` | point-in-time restore as code (`count` driven by `pitr_restore_time`) |
 
 ## Checks
 
@@ -20,3 +23,13 @@ the application credentials in Secrets Manager and a least-privilege IAM role.
 - IAM simulation: `GetSecretValue` allowed on this secret only, every other action denied.
 
 Cost: a few cents (KMS key and secret prorated by the hour). No NAT gateway, no interface endpoints, no instances.
+
+## Lesson 22 checks
+
+- access only through a Session Manager tunnel; TLS `verify-full` kept with `host` + `hostaddr`;
+- `pgadmin` is not a superuser (member of `rds_superuser`);
+- a connection without TLS is refused (`rds.force_ssl = 1`);
+- master password managed by RDS in Secrets Manager, rotation every 7 days;
+- IAM authentication with a 15-minute token for `app_iam`;
+- PITR: a dropped table restored as code (`terraform apply -var pitr_restore_time=...`);
+- a manual snapshot survives `terraform destroy` and must be deleted by hand.
