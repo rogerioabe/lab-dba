@@ -19,6 +19,9 @@ plus hands-on labs on backup, PITR with pgBackRest, and replication.
   then a Patroni switchover), with writes paused only during the switchover.
 - **Failure drills:** automatic failover, switchover, replica rejoin with pg_rewind,
   and point-in-time recovery after an accidental DROP.
+- **Secure RAG on PostgreSQL:** pgvector, hybrid search and a local LLM, with tenant isolation
+  enforced by row-level security, TLS verify-full, least privilege and pgaudit, proven by
+  automated isolation tests on the primary and the read replica.
 
 ## Coming from Oracle
 
@@ -118,9 +121,10 @@ ansible-playbook playbooks/rotate_passwords.yml # day-2: rotate postgres and rep
 
 ## Roadmap
 
+## Roadmap
+
+- Terraform and AWS: RDS and Aurora PostgreSQL on the existing VPC and database foundation
+- Oracle to PostgreSQL migration with AWS SCT and DMS, feeding the Secure RAG platform
 - Ansible: run ansible-lint in CI (GitHub Actions) on every push
-- Terraform and AWS (RDS and Aurora PostgreSQL)
-- Oracle to PostgreSQL migration with AWS SCT and DMS
 - PostgreSQL on Kubernetes with CloudNativePG
-- AI workloads on PostgreSQL with pgvector
 
