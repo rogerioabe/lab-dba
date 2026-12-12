@@ -12,7 +12,8 @@ the application credentials in Secrets Manager and a least-privilege IAM role.
 | `secrets.tf` | ephemeral password, secret `lab/aidb/app` written with a write-only argument |
 | `iam.tf` | `lab-app-role`: EC2 trust, `GetSecretValue` on one secret, `kms:Decrypt` via Secrets Manager only |
 | `access.tf` | admin host without public IP, SSM interface endpoints, instance profile |
-| `rds.tf` | parameter group (`rds.force_ssl`), RDS PostgreSQL 18: private, encrypted with our key, managed master password, IAM auth |
+| `rds.tf` | parameter group (`rds.force_ssl`), RDS PostgreSQL 18 (only with `enable_rds = true`): private, encrypted with our key, managed master password, IAM auth |
+| `aurora.tf` | Aurora PostgreSQL 18 Serverless v2 cluster (0–4 ACU, auto-pause): writer and reader in two AZs, encrypted with our key, managed master password, `rds.force_ssl` |
 | `restore.tf` | point-in-time restore as code (`count` driven by `pitr_restore_time`) |
 
 ## Checks
@@ -33,3 +34,11 @@ Cost: a few cents (KMS key and secret prorated by the hour). No NAT gateway, no 
 - IAM authentication with a 15-minute token for `app_iam`;
 - PITR: a dropped table restored as code (`terraform apply -var pitr_restore_time=...`);
 - a manual snapshot survives `terraform destroy` and must be deleted by hand.
+
+## Lesson 23 checks
+
+- the RDS instance from lesson 22 is off by default (`enable_rds = false`);
+- Aurora cluster with writer and reader in two AZs; the second instance depends on the first, so the writer is predictable;
+- shared storage: rows written on the writer are read on the reader at once, with no copy;
+- failover with `aws rds failover-db-cluster`: the cluster endpoint follows the new writer, no data lost;
+- Serverless v2: capacity rises under `pgbench`, the tier-1 reader follows the writer, both pause at 0 ACU when idle, first connection after a pause takes about 15 s.

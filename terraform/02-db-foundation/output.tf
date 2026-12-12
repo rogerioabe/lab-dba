@@ -31,9 +31,21 @@ output "admin_instance_id" {
 }
 
 output "db_endpoint" {
-  value = aws_db_instance.pg.address
+  value = try(aws_db_instance.pg[0].address, null)
 }
 
 output "db_master_secret_arn" {
-  value = aws_db_instance.pg.master_user_secret[0].secret_arn
+  value = try(aws_db_instance.pg[0].master_user_secret[0].secret_arn, null)
+}
+
+output "aurora_writer_endpoint" {
+  value = aws_rds_cluster.aurora.endpoint
+}
+
+output "aurora_reader_endpoint" {
+  value = aws_rds_cluster.aurora.reader_endpoint
+}
+
+output "aurora_master_secret_arn" {
+  value = aws_rds_cluster.aurora.master_user_secret[0].secret_arn
 }

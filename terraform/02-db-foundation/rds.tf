@@ -15,6 +15,7 @@ resource "aws_db_parameter_group" "pg" {
 }
 
 resource "aws_db_instance" "pg" {
+  count          = var.enable_rds ? 1 : 0
   identifier     = "lab-pg"
   engine         = "postgres"
   engine_version = "18"

@@ -121,7 +121,6 @@ ansible-playbook playbooks/rotate_passwords.yml # day-2: rotate postgres and rep
 
 ## Roadmap
 
-- Terraform and AWS: RDS and Aurora PostgreSQL on the existing VPC and database foundation
 - Oracle to PostgreSQL migration with AWS SCT and DMS, feeding the Secure RAG platform
 - Recovery testing of vector data: restore and validate pgvector data and indexes after PITR
 - Recovery validation tool, first public version: automated checks that a backup can actually be restored and the data is usable
