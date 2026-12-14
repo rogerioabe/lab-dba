@@ -21,3 +21,8 @@ variable "aurora_engine_version" {
   type        = string
   default     = "18.6"
 }
+
+variable "alert_email" {
+  description = "E-mail that receives database alerts (set with TF_VAR_alert_email)"
+  type        = string
+}

@@ -49,3 +49,11 @@ output "aurora_reader_endpoint" {
 output "aurora_master_secret_arn" {
   value = aws_rds_cluster.aurora.master_user_secret[0].secret_arn
 }
+
+output "alerts_topic_arn" {
+  value = aws_sns_topic.db_alerts.arn
+}
+
+output "aurora_log_group" {
+  value = aws_cloudwatch_log_group.aurora_pg.name
+}
