@@ -1,0 +1,38 @@
+name: terraform-checks
+
+on:
+  push:
+    paths: ["terraform/**", ".github/workflows/terraform-checks.yml"]
+  pull_request:
+    paths: ["terraform/**"]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # gitleaks scans the whole history
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: terraform fmt
+        run: terraform fmt -check -recursive terraform
+
+      - name: terraform validate
+        run: |
+          for dir in terraform/*/; do
+            echo "== $dir"
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
+          done
+
+      - name: checkov (report only)
+        run: |
+          pip install checkov
+          checkov -d terraform --compact --quiet --soft-fail
+
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

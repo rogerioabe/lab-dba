@@ -1,0 +1,14 @@
+plugin: amazon.aws.aws_ec2
+profile: tf
+regions:
+  - eu-north-1
+filters:
+  tag:Project: secure-rag-lab
+  instance-state-name: running
+keyed_groups:
+  - key: tags.Role
+    prefix: role
+hostnames:
+  - tag:Name
+compose:
+  ansible_host: private_ip_address

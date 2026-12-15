@@ -1,0 +1,9 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+# backend settings: bucket name and profile stay out of Git
+backend.hcl
+# debug logs can hold sensitive data
+*.log
