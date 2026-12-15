@@ -84,7 +84,7 @@ flowchart LR
 | [`postgresql/07-replication`](postgresql/07-replication/) | Streaming replication, slots, failover |
 | [`postgresql/08-logical-replica-patroni`](postgresql/08-logical-replica-patroni/) | Logical replication, Patroni |
 | [`postgresql/09-planner-indexes`](postgresql/09-planner-indexes/) | Planner, EXPLAIN ANALYZE, index types, statistics: 5 slow queries fixed |
-| [`postgresql/10-monitoring`](postgresql/10-monitoring/) | pg_stat_statements, auto_explain, wait events, lock incidents (row, DDL queue, deadlock) |
+| [`postgresql/10-monitoring`](postgresql/10-monitoring/) | pg_stat_statements, auto_explain, wait events, lock incidents (row, DDL queue, deadlock); [privilege audit](postgresql/10-monitoring/privilege-audit/) reports across clusters (superusers, per-database privileges) |
 | [`postgresql/11-security`](postgresql/11-security) | TLS, pg_hba, least privilege, RLS on vectors, pgaudit, gitleaks |
 | [`python/01-healthcheck`](python/01-healthcheck/) | PostgreSQL health check in Python (psycopg 3) with monitoring exit codes |
 | [`ai/01-embeddings`](ai/01-embeddings/) | Embeddings with a local model (Ollama) and semantic search in plain SQL |
@@ -94,8 +94,11 @@ flowchart LR
 | [`ai/05-rag-hybrid`](ai/05-rag-hybrid/) | RAG: chunking, hybrid search (pgvector + full-text, RRF) and a local LLM that cites its sources |
 | [`ai/06-vector-ops`](ai/06-vector-ops/) | Read replica on ai2, vector sizing, embedding bloat, RLS for the RAG agent + isolation test |
 | [`ai/07-phase-review`](ai/07-phase-review/) | One-command health check of the whole Secure RAG stack |
+| [`terraform/00-state`](terraform/00-state/) | S3 bucket for remote state: versioning, encryption, public access blocked, TLS only, native lock file, `prevent_destroy` |
 | [`terraform/01-first-vpc`](terraform/01-first-vpc/) | First VPC with Terraform: workflow, plan symbols, drift, no access keys |
-| [`terraform/02-db-foundation`](terraform/02-db-foundation) | Database foundation on AWS (private subnets in two AZs, security groups, KMS key, Secrets Manager with a write-only password, least-privilege IAM role) |
+| [`terraform/02-db-foundation`](terraform/02-db-foundation/) | Private database platform on AWS: network in two AZs, KMS, Secrets Manager with a write-only password, RDS PostgreSQL 18 (SSM tunnel, IAM auth, PITR as code), Aurora Serverless v2 (failover tested), alarms, RDS events, log export, Enhanced Monitoring, Database Insights |
+| [`terraform/03-advanced`](terraform/03-advanced/) | Team-ready Terraform: state in S3 with locking, a local module with `moved`, `import` and `removed` blocks, workspaces, Ansible dynamic inventory from EC2 tags |
+| [`.github/workflows`](.github/workflows/) | CI on every Terraform change: `fmt`, `validate` (no cloud credentials), checkov report, gitleaks on the full history |
 | [`ansible/`](ansible/) | The whole cluster as code: see its [README](ansible/README.md) |
 | [`ansible/roles/`](ansible/roles/) | `pgdg_repo`, `common`, `etcd`, `patroni_cluster`, `haproxy`, `pg_client`, `ai_node`, `ollama` |
 | [`ansible/playbooks/`](ansible/playbooks/) | `site.yml` (build and validate), `db_objects.yml` (databases, users, privileges), `rolling_patch.yml` (rolling patch with switchover), `rotate_passwords.yml` (password rotation, Patroni reload only), `ai.yml` (AI node), `ai_replica.yml` (AI read replica), `ai_access.yml` (firewall + pg_hba.conf for ai and ai2) |
@@ -124,6 +127,7 @@ ansible-playbook playbooks/rotate_passwords.yml # day-2: rotate postgres and rep
 - Oracle to PostgreSQL migration with AWS SCT and DMS, feeding the Secure RAG platform
 - Recovery testing of vector data: restore and validate pgvector data and indexes after PITR
 - Recovery validation tool, first public version: automated checks that a backup can actually be restored and the data is usable
-- Ansible: run ansible-lint in CI (GitHub Actions) on every push
+- Ansible: add ansible-lint to CI, next to the existing Terraform checks
+- Ansible configuring EC2 through Session Manager (`amazon.aws.aws_ssm`), from the dynamic inventory
 - PostgreSQL on Kubernetes with CloudNativePG
 
