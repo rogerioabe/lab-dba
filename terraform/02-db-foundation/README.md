@@ -24,7 +24,7 @@ the application credentials in Secrets Manager and a least-privilege IAM role.
 - the password is in Secrets Manager and **not** in the Terraform state (`grep` count 0);
 - IAM simulation: `GetSecretValue` allowed on this secret only, every other action denied.
 
-Cost: a few cents (KMS key and secret prorated by the hour). No NAT gateway, no interface endpoints, no instances.
+Cost: a few cents (KMS key and secret prorated by the hour). 
 
 ## Lesson 22 checks
 

@@ -10,7 +10,7 @@ resource "aws_db_parameter_group" "pg" {
 
   parameter {
     name  = "idle_in_transaction_session_timeout"
-    value = "300000" # 10 minutes, in ms (dynamic: no reboot)
+    value = "300000" # 5 minutes, in ms (dynamic: no reboot)
   }
 }
 
