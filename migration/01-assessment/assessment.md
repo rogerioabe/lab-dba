@@ -39,7 +39,7 @@ after the load. Run `DBMS_STATS.GATHER_SCHEMA_STATS('HELPDESK')` before relying 
 | `CONNECT BY` | `v_category_tree` | `WITH RECURSIVE` | 1.2 |
 | Outer join `(+)` and `DECODE` | `v_ticket_overview` | `LEFT JOIN` and `CASE` | not detailed |
 | `DBMS_SCHEDULER` job | `SLA_REPORT_JOB` | pg_cron or an external scheduler; not exported by Ora2Pg | 2.0 |
-| `NUMBER` without precision | `tickets.sla_hours`, `tickets.cost` | Choose the type explicitly: `cost` holds cents, so `numeric(10,2)`; `sla_hours` as `integer` | not flagged |
+| `NUMBER` without precision | `tickets.sla_hours`, `tickets.cost` | Ora2Pg proposes `bigint` for both: `cost` holds cents and must be `numeric(10,2)`; `sla_hours` as `integer` | not flagged |
 | `CLOB` | `tickets.description`, `kb_articles.body` | `text` | — |
 
 ## Risks the report does not measure
