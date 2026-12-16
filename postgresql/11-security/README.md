@@ -32,7 +32,7 @@ Each control maps to a real 2026 breach pattern and has a test that proves it.
 psql -X -v ON_ERROR_STOP=1 -f 01-roles.sql
 psql -X -d ragdb -c '\password app_user'
 psql -X -d ragdb -v ON_ERROR_STOP=1 -f 02-privileges.sql
-psql -X -d ragdb -v ON_ERROR_STOP=1 -f 03-rls-session-variable.sql
+psql -X -d ragdb -v ON_ERROR_STOP=1 -f 03-rls.sql
 psql -X -d ragdb -c 'ALTER TABLE rag.documents FORCE ROW LEVEL SECURITY'
 psql -X -d ragdb -v ON_ERROR_STOP=1 -f 04-tenant-logins.sql
 psql -X -d ragdb -c '\password acme_app' -c '\password globex_app'

@@ -29,4 +29,4 @@ python rag.py "What does autovacuum_vacuum_max_threshold limit, and what is its 
 - Exact identifier (`autovacuum_vacuum_max_threshold`): keyword search found the right chunk first; vector search mixed similar parameters; hybrid put it on top.
 - Paraphrase ("who can skip the policies..."): keyword search returned nothing (all words required); vector search found the BYPASSRLS chunk; hybrid followed the vector list.
 - Without RAG, the model hallucinated: it described autovacuum_vacuum_threshold instead and gave a default of 20 tuples; with RAG, it answered "100,000,000 tuples" citing the documentation page.
-- Out of scope (Oracle Data Guard): <"I don't know based on the documentation" / what it did>.
+- Out of scope (Oracle Data Guard).
