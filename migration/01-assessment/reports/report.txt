@@ -1,0 +1,73 @@
+-------------------------------------------------------------------------------
+Ora2Pg v25.0 - Database Migration Report
+-------------------------------------------------------------------------------
+Version	Oracle AI Database 26ai Free Release 23.26.4.0.0
+Schema	HELPDESK
+Size	1.69 MB
+
+-------------------------------------------------------------------------------
+Object	Number	Invalid	Estimated cost	Comments	Details
+-------------------------------------------------------------------------------
+DATABASE LINK	0	0	0.00	Database links will be exported as SQL/MED PostgreSQL's Foreign Data Wrapper (FDW) extensions using oracle_fdw.	
+GLOBAL TEMPORARY TABLE	1	0	10.00	Global temporary table are not supported by PostgreSQL and will not be exported. You will have to rewrite some application code to match the PostgreSQL temporary table behavior.	tmp_sla_report. 
+INDEX	10	0	1.20	2 index(es) are concerned by the export, others are automatically generated and will do so on PostgreSQL. Bitmap will be exported as btree_gin index(es). Domain index are exported as b-tree but commented to be edited to mainly use FTS. Cluster, bitmap join and IOT indexes will not be exported at all. Reverse indexes are not exported too, you may use a trigram-based index (see pg_trgm) or a reverse() function based index and search. Use 'varchar_pattern_ops', 'text_pattern_ops' or 'bpchar_pattern_ops' operators in your indexes to improve search with the LIKE operator respectively into varchar, text or char columns.	2 b-tree index(es). 
+JOB	1	0	2.00	Job are not exported. You may set external cron job with them.	
+PACKAGE BODY	1	0	22.40	Total size of package code: 2018 bytes. Number of procedures and functions found inside those packages: 5.	helpdesk_api.build_sla_report: 3. helpdesk_api.close_ticket: 4.1. helpdesk_api.hours_open: 3. helpdesk_api.log_action: 3. helpdesk_api.open_ticket: 3.3. 
+SEQUENCE	3	0	1.00	Sequences are fully supported, but all call to sequence_name.NEXTVAL or sequence_name.CURRVAL will be transformed into NEXTVAL('sequence_name') or CURRVAL('sequence_name').	
+SYNONYM	0	0	0.00	SYNONYMs will be exported as views. SYNONYMs do not exists with PostgreSQL but a common workaround is to use views or set the PostgreSQL search_path in your session to access object outside the current schema.	
+TABLE	7	0	1.10	 1 check constraint(s).	Total number of rows: 7. Top 10 of tables sorted by number of rows:. ticket_comments has 1 rows. audit_log has 1 rows. kb_articles has 1 rows. categories has 1 rows. customers has 1 rows. tickets has 1 rows. agents has 1 rows. Top 10 of largest tables:. 
+TRIGGER	2	0	8.00	Total size of trigger code: 0 bytes.	tickets_bi: 3. ticket_comments_bi: 3. 
+VIEW	2	0	2.20	Views are fully supported but can use specific functions.	v_category_tree: 1.2. 
+-------------------------------------------------------------------------------
+Total	27	0	47.90	47.90 cost migration units means approximatively 1 person-day(s). The migration unit was set to 5 minute(s)
+
+-------------------------------------------------------------------------------
+Migration level : B-5
+-------------------------------------------------------------------------------
+
+Migration levels:
+    A - Migration that might be run automatically
+    B - Migration with code rewrite and a human-days cost up to 5 days
+    C - Migration with code rewrite and a human-days cost above 5 days
+Technical levels:
+    1 = trivial: no stored functions and no triggers
+    2 = easy: no stored functions but with triggers, no manual rewriting
+    3 = simple: stored functions and/or triggers, no manual rewriting
+    4 = manual: no stored functions but with triggers or views with code rewriting
+    5 = difficult: stored functions and/or triggers with code rewriting
+-------------------------------------------------------------------------------
+
+Details of cost assessment per package function
+Function helpdesk_api.close_ticket total estimated cost: 4.1
+	TEST => 2
+	ROWCOUNT => 1 (cost: 1)
+	CONCAT => 1 (cost: 0.1)
+	SIZE => 1
+Function helpdesk_api.open_ticket total estimated cost: 3.3
+	CONCAT => 3 (cost: 0.1)
+	TEST => 2
+	SIZE => 1
+Function helpdesk_api.hours_open total estimated cost: 3
+	TEST => 2
+	SIZE => 1
+Function helpdesk_api.build_sla_report total estimated cost: 3
+	TEST => 2
+	SIZE => 1
+Function helpdesk_api.log_action total estimated cost: 3
+	TEST => 2
+	SIZE => 1
+-------------------------------------------------------------------------------
+
+Details of cost assessment per trigger
+Trigger ticket_comments_bi total estimated cost: 3
+	TEST => 2
+	SIZE => 1
+Trigger tickets_bi total estimated cost: 3
+	TEST => 2
+	SIZE => 1
+-------------------------------------------------------------------------------
+
+Details of cost assessment per view
+View v_category_tree total estimated cost: 1.2
+	CONCAT => 2 (cost: 0.1)
+-------------------------------------------------------------------------------

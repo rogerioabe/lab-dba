@@ -22,6 +22,8 @@ plus hands-on labs on backup, PITR with pgBackRest, and replication.
 - **Secure RAG on PostgreSQL:** pgvector, hybrid search and a local LLM, with tenant isolation
   enforced by row-level security, TLS verify-full, least privilege and pgaudit, proven by
   automated isolation tests on the primary and the read replica.
+- **Oracle to PostgreSQL migration assessment:** a legacy Oracle schema assessed with Ora2Pg
+  (level B-5), with the risks the cost report misses and a written go / no-go recommendation.
 
 ## Coming from Oracle
 
@@ -58,6 +60,7 @@ flowchart LR
 | ctl | 192.168.56.10 | Ansible control node, HAProxy, psql client             |
 | ai  | 192.168.56.20 | Standalone AI lab: PostgreSQL 18, pgvector, Ollama (runs with the cluster off) |
 | ai2 | 192.168.56.21 | Read replica of ai (PostgreSQL 18 streaming replication) |
+| ora | 192.168.56.30 | Oracle AI Database 26ai Free in a podman container + Ora2Pg: source of the Oracle to PostgreSQL migration |
 
 
 ## Skills shown
@@ -69,6 +72,7 @@ flowchart LR
 - High availability with Patroni, etcd and HAProxy
 - Infrastructure as code with Ansible: roles, templates, handlers, Ansible Vault,
   `community.postgresql`, idempotent playbooks, rolling patching with `serial: 1`
+- Oracle to PostgreSQL migration: assessment with Ora2Pg, type mapping, Oracle features without a direct equivalent
 
 ## Repository map
 
@@ -98,6 +102,7 @@ flowchart LR
 | [`terraform/01-first-vpc`](terraform/01-first-vpc/) | First VPC with Terraform: workflow, plan symbols, drift, no access keys |
 | [`terraform/02-db-foundation`](terraform/02-db-foundation/) | Private database platform on AWS: network in two AZs, KMS, Secrets Manager with a write-only password, RDS PostgreSQL 18 (SSM tunnel, IAM auth, PITR as code), Aurora Serverless v2 (failover tested), alarms, RDS events, log export, Enhanced Monitoring, Database Insights |
 | [`terraform/03-advanced`](terraform/03-advanced/) | Team-ready Terraform: state in S3 with locking, a local module with `moved`, `import` and `removed` blocks, workspaces, Ansible dynamic inventory from EC2 tags |
+| [`migration/01-assessment`](migration/01-assessment/) | Oracle to PostgreSQL assessment of a legacy helpdesk schema: Ora2Pg type mapping and cost report (B-5), findings and recommendation |
 | [`.github/workflows`](.github/workflows/) | CI on every Terraform change: `fmt`, `validate` (no cloud credentials), checkov report, gitleaks on the full history |
 | [`ansible/`](ansible/) | The whole cluster as code: see its [README](ansible/README.md) |
 | [`ansible/roles/`](ansible/roles/) | `pgdg_repo`, `common`, `etcd`, `patroni_cluster`, `haproxy`, `pg_client`, `ai_node`, `ollama` |
@@ -124,7 +129,7 @@ ansible-playbook playbooks/rotate_passwords.yml # day-2: rotate postgres and rep
 
 ## Roadmap
 
-- Oracle to PostgreSQL migration with AWS SCT and DMS, feeding the Secure RAG platform
+- Oracle to PostgreSQL migration, after the assessment: schema and PL/SQL conversion, behavior tests, AWS DMS with CDC, validation and cutover, feeding the Secure RAG platform
 - Recovery testing of vector data: restore and validate pgvector data and indexes after PITR
 - Recovery validation tool, first public version: automated checks that a backup can actually be restored and the data is usable
 - Ansible: add ansible-lint to CI, next to the existing Terraform checks

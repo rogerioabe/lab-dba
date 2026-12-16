@@ -1,0 +1,65 @@
+[1] TABLE AGENTS (owner: HELPDESK, 1 rows)
+	AGENT_ID : NUMBER(10) => bigint
+	EMAIL : VARCHAR2(120) => varchar(120)
+	FULL_NAME : VARCHAR2(100) => varchar(100)
+[2] TABLE AUDIT_LOG (owner: HELPDESK, 1 rows)
+	LOG_ID : NUMBER(12) => bigint
+	LOGGED_AT : TIMESTAMP(6) => TIMESTAMP(6)
+	ACTION : VARCHAR2(30) => varchar(30)
+	DETAILS : VARCHAR2(4000) => varchar(4000)
+[3] TABLE CATEGORIES (owner: HELPDESK, 1 rows)
+	CATEGORY_ID : NUMBER(10) => bigint
+	PARENT_ID : NUMBER(10) => bigint
+	NAME : VARCHAR2(60) => varchar(60)
+[4] TABLE CUSTOMERS (owner: HELPDESK, 1 rows)
+	CUSTOMER_ID : NUMBER(10) => bigint
+	NAME : VARCHAR2(100) => varchar(100)
+	CREATED_AT : DATE(7) => timestamp(0) (date?)
+[5] TABLE KB_ARTICLES (owner: HELPDESK, 1 rows)
+	ARTICLE_ID : NUMBER(10) => bigint
+	CATEGORY_ID : NUMBER(10) => bigint
+	TITLE : VARCHAR2(200) => varchar(200)
+	BODY : CLOB(4000) => text
+	UPDATED_AT : DATE(7) => timestamp(0) (date?)
+[6] TABLE TICKETS (owner: HELPDESK, 1 rows)
+	TICKET_ID : NUMBER(10) => bigint
+	CUSTOMER_ID : NUMBER(10) => bigint
+	CATEGORY_ID : NUMBER(10) => bigint
+	AGENT_ID : NUMBER(10) => bigint
+	SUBJECT : VARCHAR2(200) => varchar(200)
+	DESCRIPTION : CLOB(4000) => text
+	STATUS : VARCHAR2(10) => varchar(10)
+	PRIORITY : NUMBER(1) => smallint
+	OPENED_AT : DATE(7) => timestamp(0) (date?)
+	CLOSED_AT : DATE(7) => timestamp(0) (date?)
+	SLA_HOURS : NUMBER(22) => bigint
+	COST : NUMBER(22) => bigint
+[7] TABLE TICKET_COMMENTS (owner: HELPDESK, 1 rows)
+	COMMENT_ID : NUMBER(10) => bigint
+	TICKET_ID : NUMBER(10) => bigint
+	AUTHOR : VARCHAR2(120) => varchar(120)
+	BODY : VARCHAR2(4000) => varchar(4000)
+	CREATED_AT : DATE(7) => timestamp(0) (date?)
+----------------------------------------------------------
+Total number of rows: 7
+
+Global Temporary Tables:
+	TMP_SLA_REPORT
+
+
+Top 10 of tables sorted by number of rows:
+	[1] TABLE TICKETS has 1 rows
+	[2] TABLE CUSTOMERS has 1 rows
+	[3] TABLE AGENTS has 1 rows
+	[4] TABLE AUDIT_LOG has 1 rows
+	[5] TABLE KB_ARTICLES has 1 rows
+	[6] TABLE CATEGORIES has 1 rows
+	[7] TABLE TICKET_COMMENTS has 1 rows
+Top 10 of largest tables:
+	[1] TABLE CUSTOMERS: 0 MB (1 rows)
+	[2] TABLE AGENTS: 0 MB (1 rows)
+	[3] TABLE TICKETS: 0 MB (1 rows)
+	[4] TABLE CATEGORIES: 0 MB (1 rows)
+	[5] TABLE TICKET_COMMENTS: 0 MB (1 rows)
+	[6] TABLE AUDIT_LOG: 0 MB (1 rows)
+	[7] TABLE KB_ARTICLES: 0 MB (1 rows)
