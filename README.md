@@ -22,7 +22,8 @@ plus hands-on labs on backup, PITR with pgBackRest, and replication.
 - **Secure RAG on PostgreSQL:** pgvector, hybrid search and a local LLM, with tenant isolation
   enforced by row-level security, TLS verify-full, least privilege and pgaudit, proven by
   automated isolation tests on the primary and the read replica.
-- **Oracle to PostgreSQL migration assessment:** a legacy Oracle schema assessed with Ora2Pg
+- **Oracle to PostgreSQL migration:** a legacy Oracle schema assessed with Ora2Pg (level B-5) and its
+  structure converted to PostgreSQL 18, with every check matching on both sides, including `SUM(cost)` to the cent.
   (level B-5), with the risks the cost report misses and a written go / no-go recommendation.
 
 ## Coming from Oracle
@@ -72,7 +73,7 @@ flowchart LR
 - High availability with Patroni, etcd and HAProxy
 - Infrastructure as code with Ansible: roles, templates, handlers, Ansible Vault,
   `community.postgresql`, idempotent playbooks, rolling patching with `serial: 1`
-- Oracle to PostgreSQL migration: assessment with Ora2Pg, type mapping, Oracle features without a direct equivalent
+- Oracle to PostgreSQL migration: assessment and schema conversion with Ora2Pg, type mapping decided from the data, identity columns, post-conversion validation
 
 ## Repository map
 
@@ -103,6 +104,7 @@ flowchart LR
 | [`terraform/02-db-foundation`](terraform/02-db-foundation/) | Private database platform on AWS: network in two AZs, KMS, Secrets Manager with a write-only password, RDS PostgreSQL 18 (SSM tunnel, IAM auth, PITR as code), Aurora Serverless v2 (failover tested), alarms, RDS events, log export, Enhanced Monitoring, Database Insights |
 | [`terraform/03-advanced`](terraform/03-advanced/) | Team-ready Terraform: state in S3 with locking, a local module with `moved`, `import` and `removed` blocks, workspaces, Ansible dynamic inventory from EC2 tags |
 | [`migration/01-assessment`](migration/01-assessment/) | Oracle to PostgreSQL assessment of a legacy helpdesk schema: Ora2Pg type mapping and cost report (B-5), findings and recommendation |
+| [`migration/02-schema`](migration/02-schema/) | Schema conversion with Ora2Pg: type fixes decided from the data, identity instead of sequence + trigger, load order, views, and an Oracle vs PostgreSQL comparison that matches to the cent |
 | [`.github/workflows`](.github/workflows/) | CI on every Terraform change: `fmt`, `validate` (no cloud credentials), checkov report, gitleaks on the full history |
 | [`ansible/`](ansible/) | The whole cluster as code: see its [README](ansible/README.md) |
 | [`ansible/roles/`](ansible/roles/) | `pgdg_repo`, `common`, `etcd`, `patroni_cluster`, `haproxy`, `pg_client`, `ai_node`, `ollama` |
