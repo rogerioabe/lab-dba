@@ -103,8 +103,7 @@ flowchart LR
 | [`terraform/01-first-vpc`](terraform/01-first-vpc/) | First VPC with Terraform: workflow, plan symbols, drift, no access keys |
 | [`terraform/02-db-foundation`](terraform/02-db-foundation/) | Private database platform on AWS: network in two AZs, KMS, Secrets Manager with a write-only password, RDS PostgreSQL 18 (SSM tunnel, IAM auth, PITR as code), Aurora Serverless v2 (failover tested), alarms, RDS events, log export, Enhanced Monitoring, Database Insights |
 | [`terraform/03-advanced`](terraform/03-advanced/) | Team-ready Terraform: state in S3 with locking, a local module with `moved`, `import` and `removed` blocks, workspaces, Ansible dynamic inventory from EC2 tags |
-| [`migration/01-assessment`](migration/01-assessment/) | Oracle to PostgreSQL assessment of a legacy helpdesk schema: Ora2Pg type mapping and cost report (B-5), findings and recommendation |
-| [`migration/02-schema`](migration/02-schema/) | Schema conversion with Ora2Pg: type fixes decided from the data, identity instead of sequence + trigger, load order, views, and an Oracle vs PostgreSQL comparison that matches to the cent |
+| [oracle-to-postgres-migration](https://github.com/rogerioabe/oracle-to-postgres-migration) | Separate repository: Oracle to PostgreSQL migration of a legacy helpdesk, from assessment to cutover. Uses the `ora` VM defined here |
 | [`.github/workflows`](.github/workflows/) | CI on every Terraform change: `fmt`, `validate` (no cloud credentials), checkov report, gitleaks on the full history |
 | [`ansible/`](ansible/) | The whole cluster as code: see its [README](ansible/README.md) |
 | [`ansible/roles/`](ansible/roles/) | `pgdg_repo`, `common`, `etcd`, `patroni_cluster`, `haproxy`, `pg_client`, `ai_node`, `ollama` |
@@ -131,7 +130,7 @@ ansible-playbook playbooks/rotate_passwords.yml # day-2: rotate postgres and rep
 
 ## Roadmap
 
-- Oracle to PostgreSQL migration, after the assessment: schema and PL/SQL conversion, behavior tests, AWS DMS with CDC, validation and cutover, feeding the Secure RAG platform
+- Oracle to PostgreSQL migration (in its own [repository](https://github.com/rogerioabe/oracle-to-postgres-migration)): PL/SQL conversion, behavior tests, AWS DMS with CDC, validation and cutover, feeding the Secure RAG platform
 - Recovery testing of vector data: restore and validate pgvector data and indexes after PITR
 - Recovery validation tool, first public version: automated checks that a backup can actually be restored and the data is usable
 - Ansible: add ansible-lint to CI, next to the existing Terraform checks

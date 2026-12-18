@@ -5,7 +5,7 @@ and the Ora2Pg cost report. The schema is a multi-customer helpdesk, the source 
 
 | Step | File | What it shows |
 |---|---|---|
-| Source database | `infra/Vagrantfile` (VM `ora`) | Oracle AI Database 26ai Free (23.26.4) in a podman container; password in a podman secret, listener bound to `127.0.0.1` |
+| Source database | [`lab-dba/infra/Vagrantfile`](https://github.com/rogerioabe/lab-dba/blob/main/infra/Vagrantfile) (VM `ora`) | Oracle AI Database 26ai Free (23.26.4) in a podman container; password in a podman secret, listener bound to `127.0.0.1` |
 | Legacy schema | `legacy/01_tables.sql` | Tables, `NUMBER` without precision, `DATE`, `CLOB`, a global temporary table, sequence + trigger IDs |
 | Legacy code | `legacy/02_code.sql` | Package with session state, autonomous transaction, `CONNECT BY`, `(+)`, `DECODE`, a scheduler job |
 | Sample data | `legacy/03_data.sql` | 200 tickets loaded through the package; 20 comments written as `''` (stored as NULL) |
